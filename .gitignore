@@ -1,0 +1,83 @@
+# ============================================================
+# .gitignore — AI Hallucination Risk Predictor
+# ============================================================
+
+# ---- SECRETS & ENVIRONMENT ----
+.env
+*.env
+.env.*
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pyc
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+*.so
+
+# ---- Virtual Environment ----
+venv/
+.venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# ---- ML Model Cache (large files — downloaded automatically) ----
+.cache/
+*.bin
+*.pt
+*.ckpt
+*.safetensors
+models/cache/
+huggingface/
+
+# ---- Jupyter ----
+.ipynb_checkpoints
+*.ipynb
+
+# ---- MacOS ----
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# ---- IDE ----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Test artifacts ----
+backend/test_scorer.py
+
+# ---- Misc ----
+*.tmp
+*.bak
+Thumbs.db
+untitled folder/

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Hallucination Risk Predictor - Analyze AI responses for hallucination risk using ML models. Get a 0-100 risk score with detailed breakdown.">
+    <title>AI Hallucination Risk Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Header -->
+    <header id="app-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="url(#logoGrad)" stroke-width="2.5"/>
+                        <path d="M10 16.5L14 20.5L22 12.5" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 6V10M16 22V26M6 16H10M22 16H26" stroke="url(#logoGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#818cf8"/>
+                                <stop offset="1" stop-color="#c084fc"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Hallucination Risk Predictor</h1>
+                    <p class="header-subtitle">Multi-Model AI Response Analysis</p>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="badge-dot"></span>
+                <span id="status-text">Ready</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Input Section -->
+        <section class="input-section" id="input-section">
+            <div class="section-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Enter Your Prompt
+            </div>
+            <div class="input-container">
+                <textarea
+                    id="prompt-input"
+                    placeholder="Ask any question to test the AI for hallucination risk...&#10;&#10;Example: &quot;Who invented the internet and in what year?&quot;"
+                    rows="4"
+                    spellcheck="false"
+                ></textarea>
+                <div class="input-footer">
+                    <span class="char-count" id="char-count">0 characters</span>
+                    <button id="analyze-btn" onclick="analyzePrompt()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                        Analyze for Hallucination
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <section class="loading-section hidden" id="loading-section">
+            <div class="loading-card">
+                <div class="loading-spinner">
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                </div>
+                <h3>Analyzing Response...</h3>
+                <p id="loading-status">Generating AI response via Gemini...</p>
+                <div class="loading-steps">
+                    <div class="loading-step active" id="step-1">
+                        <div class="step-dot"></div>
+                        <span>Generating AI Response</span>
+                    </div>
+                    <div class="loading-step" id="step-2">
+                        <div class="step-dot"></div>
+                        <span>Running ML Models</span>
+                    </div>
+                    <div class="loading-step" id="step-3">
+                        <div class="step-dot"></div>
+                        <span>Self-Consistency Check</span>
+                    </div>
+                    <div class="loading-step" id="step-4">
+                        <div class="step-dot"></div>
+                        <span>LLM Judge Evaluation</span>
+                    </div>
+                    <div class="loading-step" id="step-5">
+                        <div class="step-dot"></div>
+                        <span>Computing Final Score</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section hidden" id="results-section">
+
+            <!-- Score + Response Row -->
+            <div class="results-top">
+                <!-- Hallucination Score Gauge -->
+                <div class="score-card" id="score-card">
+                    <div class="section-label">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                        Hallucination Risk Score
+                    </div>
+                    <div class="gauge-container">
+                        <div class="gauge" id="gauge">
+                            <div class="gauge-fill" id="gauge-fill"></div>
+                            <div class="gauge-center">
+                                <span class="gauge-value" id="gauge-value">0</span>
+                                <span class="gauge-label">/ 100</span>
+                            </div>
+                        </div>
+                        <div class="risk-badge" id="risk-badge">LOW RISK</div>
+                    </div>
+                    <p class="score-description" id="score-description">
+                        The AI response has been analyzed across 5 detection methods.
+                    </p>
+                </div>
+
+                <!-- AI Response -->
+                <div class="response-card" id="response-card">
+                    <div class="section-label">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        AI Response
+                        <span class="model-tag" id="model-tag">Gemini 2.5 Flash</span>
+                    </div>
+                    <div class="response-content" id="response-content">
+                        <!-- AI response will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breakdown Cards -->
+            <div class="breakdown-section">
+                <div class="section-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    Scoring Breakdown
+                </div>
+                <div class="breakdown-grid" id="breakdown-grid">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+
+            <!-- Flagged Content -->
+            <div class="flagged-section hidden" id="flagged-section">
+                <div class="section-label warning">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Flagged Content
+                </div>
+                <div class="flagged-list" id="flagged-list">
+                    <!-- Flagged items injected by JS -->
+                </div>
+            </div>
+
+            <!-- New Analysis Button -->
+            <div class="new-analysis">
+                <button id="new-analysis-btn" onclick="resetUI()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                    New Analysis
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section class="error-section hidden" id="error-section">
+            <div class="error-card">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                <h3>Analysis Failed</h3>
+                <p id="error-message">Something went wrong. Please try again.</p>
+                <button onclick="resetUI()">Try Again</button>
+            </div>
+        </section>
+
+        <!-- History Sidebar -->
+        <aside class="history-panel" id="history-panel">
+            <div class="history-header">
+                <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    History
+                </h3>
+                <button class="clear-history-btn" onclick="clearHistory()" title="Clear History">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+            </div>
+            <div class="history-list" id="history-list">
+                <div class="history-empty" id="history-empty">
+                    <p>No analyses yet</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer id="app-footer">
+        <p>AI Hallucination Risk Predictor &mdash; B.E. AIML Final Year Project</p>
+        <p class="footer-tech">Powered by Gemini API &bull; Vectara DeBERTa &bull; NLI Cross-Encoder &bull; FastAPI</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
